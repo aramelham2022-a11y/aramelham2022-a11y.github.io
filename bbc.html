@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BBC کوردی | هەواڵ - پلاتفۆرمی بڵاوکردنەوەی هەواڵ</title>
+
+  <!-- بارکردنی فۆنتی کوردی گونجاو بۆ خوێندنەوەی هەواڵ (Noto Sans Arabic & Vazirmatn) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- بارکردنی Tailwind CSS بۆ دیزاینی وەڵامدەرەوە (Responsive Design) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    // ڕێکخستنی فۆنت و ڕەنگە سەرەکییەکانی BBC لە Tailwind
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Arabic"', '"Vazirmatn"', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            bbcRed: '#BB1919',
+            bbcRedDark: '#991212',
+            bbcBlack: '#000000',
+            bbcCharcoal: '#141414',
+            bbcGrayBg: '#F6F6F6',
+            bbcBorder: '#E6E8EA',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* بنەمای تایپۆگرافی و ئاراستەی ڕاست بۆ چەپ (RTL) */
+    body {
+      font-family: 'Noto Sans Arabic', 'Vazirmatn', Tahoma, sans-serif;
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.74)),
+        url('Gemini_Generated_Image_b3dbi1b3dbi1b3db.jpg');
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+      color: #141414;
+      overflow-x: hidden;
+    }
+
+    /* ستایلی تایبەت بۆ پەنجەرەی <dialog> (HTML-First Modal) */
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(3px);
+    }
+
+    dialog[open] {
+      animation: fadeScaleIn 0.22s ease-out;
+    }
+
+    @keyframes fadeScaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.97) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* جوڵەی نەرم بۆ نیشانەی هەواڵی بەپەلە */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: pulseDot 1.6s infinite ease-in-out;
+    }
+
+    /* سنووردارکردنی دێڕەکانی پوختەی هەواڵ بۆ یەکسانی کارتەکان */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="text-[#141414] antialiased selection:bg-[#BB1919] selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- ١. سەرپەڕەی سەرەکی BBC (Classic BBC Top Bar)                        -->
+  <!-- ===================================================================== -->
+  <header class="bg-black text-white border-b border-neutral-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- بەشی سەرەوەی سەرپەڕە: لۆگۆی BBC + بەروار + کۆنترۆڵی قەبارەی فۆنت + دوگمەی بڵاوکردنەوە -->
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        
+        <!-- لۆگۆی ناسراوی ٣ چوارگۆشەکەی BBC -->
+        <div class="flex items-center gap-3">
+          <a href="#top" onclick="filterCategory('هەموو'); return false;" class="flex items-center gap-2.5 group focus:outline-none">
+            <!-- ئاراستەی LTR تەنها بۆ پیتەکانی B B C تا وەک لۆگۆی ڕەسەنی BBC دەربکەوێت -->
+            <div dir="ltr" class="flex items-center gap-1 select-none" aria-label="BBC Logo">
+              <span class="w-8 h-8 sm:w-9 sm:h-9 bg-white text-black font-black text-xl sm:text-2xl flex items-center justify-center rounded-sm tracking-tighter">B</span>
+              <span class="w-8 h-8 sm:w-9 sm:h-9 bg-white text-black font-black text-xl sm:text-2xl flex items-center justify-center rounded-sm tracking-tighter">B</span>
+              <span class="w-8 h-8 sm:w-9 sm:h-9 bg-white text-black font-black text-xl sm:text-2xl flex items-center justify-center rounded-sm tracking-tighter">C</span>
+            </div>
+            <div class="flex items-center gap-2 border-r border-neutral-700 pr-3">
+              <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">کوردی</span>
+              <span class="bg-[#BB1919] text-white text-xs sm:text-sm font-bold px-2 py-0.5 rounded-sm">هەواڵ</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- بەروار و کاتی ڕاستەوخۆ (وانەی ٤: فەنکشنی Date()) -->
+        <div class="hidden lg:flex items-center gap-2 text-xs text-neutral-300 bg-neutral-900 px-3 py-1.5 rounded-md border border-neutral-800">
+          <span class="text-[#BB1919] font-bold">●</span>
+          <span id="liveDateDisplay">چاوەڕوانی کات...</span>
+          <button type="button" onclick="displayDate()" title="نوێکردنەوەی کات" class="text-neutral-400 hover:text-white mr-1 underline cursor-pointer">
+            نوێکردنەوە
+          </button>
+        </div>
+
+        <!-- ئامرازەکانی دەستگەیشتن (گۆڕینی قەبارەی فۆنت - وانەی ٢) و دوگمەی بڵاوکردنەوەی هەواڵ -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- کۆنترۆڵی قەبارەی نووسین: style.fontSize -->
+          <div class="flex items-center bg-neutral-900 border border-neutral-700 rounded-md p-0.5" role="group" aria-label="قەبارەی نووسین">
+            <button type="button" onclick="changeFontSize('decrease')" class="px-2.5 py-1.5 text-xs font-bold text-neutral-300 hover:text-white hover:bg-neutral-800 rounded transition cursor-pointer" title="بچووککردنەوەی نووسین">
+              -A
+            </button>
+            <button type="button" onclick="changeFontSize('reset')" class="px-2.5 py-1.5 text-xs font-bold text-white bg-neutral-800 rounded transition cursor-pointer" title="قەبارەی ئاسایی">
+              ئاسایی
+            </button>
+            <button type="button" onclick="changeFontSize('increase')" class="px-2.5 py-1.5 text-xs font-bold text-neutral-300 hover:text-white hover:bg-neutral-800 rounded transition cursor-pointer" title="گەورەکردنەوەی نووسین">
+              +A
+            </button>
+          </div>
+
+          <!-- دوگمەی کردنەوەی فۆڕمی بڵاوکردنەوەی هەواڵ -->
+          <button type="button" onclick="togglePublishPanel()" class="bg-[#BB1919] hover:bg-[#991212] active:scale-[0.99] text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-md shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span>بڵاوکردنەوەی هەواڵ</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- ٢. شریتی هاوپۆلەکان و گەڕانی ڕاستەوخۆ (Sticky Navigation & Search)    -->
+  <!-- ===================================================================== -->
+  <nav class="bg-white border-b border-[#E6E8EA] sticky top-0 z-40 shadow-xs" aria-label="بەشەکانی هەواڵ">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-2 md:py-0 gap-2">
+        
+        <!-- لیستی هاوپۆلەکانی هەواڵ -->
+        <ul id="categoryNav" class="flex items-center overflow-x-auto no-scrollbar gap-1 sm:gap-2 text-sm sm:text-[15px] font-bold">
+          <li>
+            <button type="button" data-cat="هەموو" onclick="filterCategory('هەموو')" class="cat-btn whitespace-nowrap px-3 py-3 border-b-4 border-[#BB1919] text-[#BB1919] transition cursor-pointer">
+              هەموو هەواڵەکان
+            </button>
+          </li>
+          <li>
+            <button type="button" data-cat="کوردستان" onclick="filterCategory('کوردستان')" class="cat-btn whitespace-nowrap px-3 py-3 border-b-4 border-transparent text-[#141414] hover:border-[#BB1919] hover:text-[#BB1919] transition cursor-pointer">
+              کوردستان
+            </button>
+          </li>
+          <li>
+            <button type="button" data-cat="جیهان" onclick="filterCategory('جیهان')" class="cat-btn whitespace-nowrap px-3 py-3 border-b-4 border-transparent text-[#141414] hover:border-[#BB1919] hover:text-[#BB1919] transition cursor-pointer">
+              جیهان
+            </button>
+          </li>
+          <li>
+            <button type="button" data-cat="تەکنەلۆژیا" onclick="filterCategory('تەکنەلۆژیا')" class="cat-btn whitespace-nowrap px-3 py-3 border-b-4 border-transparent text-[#141414] hover:border-[#BB1919] hover:text-[#BB1919] transition cursor-pointer">
+              تەکنەلۆژیا
+            </button>
+          </li>
+          <li>
+            <button type="button" data-cat="ئابووری" onclick="filterCategory('ئابووری')" class="cat-btn whitespace-nowrap px-3 py-3 border-b-4 border-transparent text-[#141414] hover:border-[#BB1919] hover:text-[#BB1919] transition cursor-pointer">
+              ئابووری
+            </button>
+          </li>
+          <li>
+            <button type="button" data-cat="وەرزش" onclick="filterCategory('وەرزش')" class="cat-btn whitespace-nowrap px-3 py-3 border-b-4 border-transparent text-[#141414] hover:border-[#BB1919] hover:text-[#BB1919] transition cursor-pointer">
+              وەرزش
+            </button>
+          </li>
+        </ul>
+
+        <!-- خانەی گەڕان بە بەکارهێنانی ڕووداوی کیبۆرد (وانەی ٥: keydown Event) -->
+        <div class="flex items-center gap-2 pb-1 md:pb-0">
+          <div class="relative flex-1 md:w-64">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="گەڕان لە هەواڵەکاندا..."
+              class="w-full bg-[#F6F6F6] border border-[#E6E8EA] focus:border-[#BB1919] focus:bg-white rounded-md pr-9 pl-3 py-1.5 text-sm outline-none transition"
+            >
+            <svg class="w-4 h-4 text-neutral-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+            </svg>
+          </div>
+          <!-- پیشاندانی کلیلە داگیراوەکە لە کیبۆرد (event.key - وانەی ٥) -->
+          <span id="keyStatusBadge" class="hidden sm:inline-block text-[11px] bg-[#F6F6F6] text-neutral-600 border border-[#E6E8EA] px-2 py-1 rounded-md whitespace-nowrap">
+            ئامادەی گەڕان
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- ٣. شریتی هەواڵی بەپەلە (Breaking News Banner - style.display)         -->
+  <!-- ===================================================================== -->
+  <div class="bg-[#BB1919] text-white border-b border-[#991212]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 overflow-hidden">
+        <span class="bg-white text-[#BB1919] font-black text-xs px-2.5 py-1 rounded-sm flex items-center gap-1.5 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-[#BB1919] live-dot"></span>
+          بەپەلە
+        </span>
+        <!-- ئەم بەشە بە JavaScript دەشاردرێتەوە یان پیشان دەدرێت -->
+        <p id="breakingNewsText" class="text-sm sm:text-base font-bold truncate">
+          هەرێمی کوردستان پرۆژەی ستراتیژی ژێرخانی دیجیتاڵی و زیرەکی دەستکرد لە هەولێر و سلێمانی ڕادەگەیەنێت
+        </p>
+      </div>
+      <button
+        id="toggleBreakingBtn"
+        type="button"
+        onclick="toggleBreakingNews()"
+        class="shrink-0 text-xs font-bold bg-black/25 hover:bg-black/40 text-white px-3 py-1 rounded-md transition cursor-pointer"
+      >
+        شاردنەوە
+      </button>
+    </div>
+  </div>
+
+  <!-- سندووقی ئاگادارکردنەوەی زیرەک (جێگرەوەی سەلامەت بۆ alert()) -->
+  <div id="toastBanner" style="display: none;" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+    <div class="bg-neutral-900 text-white border-r-4 border-[#BB1919] px-4 py-3 rounded-md shadow-md flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="bg-[#BB1919] text-white text-xs font-bold px-2 py-0.5 rounded-sm">ئاگاداری</span>
+        <p id="toastMessage" class="text-sm font-medium"></p>
+      </div>
+      <button type="button" onclick="hideMessageBox()" class="text-neutral-400 hover:text-white text-sm font-bold px-2 cursor-pointer">✕</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ٤. بەشی بڵاوکردنەوەی هەواڵی نوێ (Interactive News Publishing Form)    -->
+  <!-- ===================================================================== -->
+  <section id="publishSection" style="display: none;" class="bg-[#F6F6F6] border-b border-[#E6E8EA] py-6">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white border border-[#E6E8EA] rounded-lg shadow-sm p-5 sm:p-7">
+        <div class="flex items-center justify-between border-b border-[#E6E8EA] pb-4 mb-5">
+          <div>
+            <span class="text-xs font-extrabold text-[#BB1919] tracking-wide">ژووری هەواڵی BBC کوردی</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#141414] mt-0.5">بڵاوکردنەوەی هەواڵی نوێ</h2>
+          </div>
+          <button type="button" onclick="togglePublishPanel()" class="text-neutral-500 hover:text-[#BB1919] font-bold text-sm px-3 py-1.5 rounded-md hover:bg-[#F6F6F6] transition cursor-pointer">
+            داخستن ✕
+          </button>
+        </div>
+
+        <!-- فۆڕمی بڵاوکردنەوەی هەواڵ بە HTML-First Validation -->
+        <form id="publishNewsForm" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- سەردێڕی هەواڵ -->
+            <div class="md:col-span-2">
+              <label for="newsTitleInput" class="block text-sm font-bold text-[#141414] mb-1">
+                سەردێڕی هەواڵ <span class="text-[#BB1919]">*</span>
+              </label>
+              <input
+                id="newsTitleInput"
+                type="text"
+                placeholder="بۆ نموونە: کرانەوەی پێشانگای نێودەوڵەتی تەکنەلۆژیا لە سلێمانی..."
+                class="w-full bg-[#F6F6F6] border border-[#E6E8EA] focus:border-[#BB1919] focus:bg-white rounded-md px-3.5 py-2.5 text-sm outline-none transition"
+                required
+              >
+            </div>
+
+            <!-- هاوپۆلی هەواڵ -->
+            <div>
+              <label for="newsCategorySelect" class="block text-sm font-bold text-[#141414] mb-1">
+                بەش (هاوپۆل) <span class="text-[#BB1919]">*</span>
+              </label>
+              <select
+                id="newsCategorySelect"
+                class="w-full bg-[#F6F6F6] border border-[#E6E8EA] focus:border-[#BB1919] focus:bg-white rounded-md px-3.5 py-2.5 text-sm outline-none transition font-medium"
+              >
+                <option value="کوردستان">کوردستان</option>
+                <option value="جیهان">جیهان</option>
+                <option value="تەکنەلۆژیا">تەکنەلۆژیا</option>
+                <option value="ئابووری">ئابووری</option>
+                <option value="وەرزش">وەرزش</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- ناوی پەیامنێر -->
+            <div>
+              <label for="newsAuthorInput" class="block text-sm font-bold text-[#141414] mb-1">
+                ناوی پەیامنێر یان سەرچاوە
+              </label>
+              <input
+                id="newsAuthorInput"
+                type="text"
+                placeholder="بۆ نموونە: ئاژانسی هەواڵی BBC کوردی"
+                class="w-full bg-[#F6F6F6] border border-[#E6E8EA] focus:border-[#BB1919] focus:bg-white rounded-md px-3.5 py-2.5 text-sm outline-none transition"
+              >
+            </div>
+
+            <!-- بژاردەی هەواڵی بەپەلە -->
+            <div class="flex items-end pb-2">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-[#F6F6F6] border border-[#E6E8EA] px-4 py-2.5 rounded-md w-full">
+                <input id="newsBreakingCheckbox" type="checkbox" class="w-4 h-4 accent-[#BB1919] rounded">
+                <span class="text-sm font-bold text-[#141414]">وەک هەواڵی <span class="text-[#BB1919]">بەپەلە</span> لە سەرەوە پیشان بدرێت</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- پوختەی هەواڵ -->
+          <div>
+            <label for="newsSummaryInput" class="block text-sm font-bold text-[#141414] mb-1">
+              پوختەی هەواڵ <span class="text-[#BB1919]">*</span>
+            </label>
+            <textarea
+              id="newsSummaryInput"
+              rows="2"
+              placeholder="پوختەیەکی کورت و سەرنجڕاکێش لەسەر هەواڵەکە بنووسە..."
+              class="w-full bg-[#F6F6F6] border border-[#E6E8EA] focus:border-[#BB1919] focus:bg-white rounded-md px-3.5 py-2 text-sm outline-none transition"
+              required
+            ></textarea>
+          </div>
+
+          <!-- دەقی تەواوی هەواڵ -->
+          <div>
+            <label for="newsContentInput" class="block text-sm font-bold text-[#141414] mb-1">
+              دەقی تەواوی هەواڵ <span class="text-[#BB1919]">*</span>
+            </label>
+            <textarea
+              id="newsContentInput"
+              rows="4"
+              placeholder="وردەکارییەکانی هەواڵەکە بە تەواوی لێرەدا بنووسە..."
+              class="w-full bg-[#F6F6F6] border border-[#E6E8EA] focus:border-[#BB1919] focus:bg-white rounded-md px-3.5 py-2 text-sm outline-none transition"
+              required
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <p class="text-xs text-neutral-500">خانە نیشانەکراوەکان بە (<span class="text-[#BB1919] font-bold">*</span>) پێویستن بۆ بڵاوکردنەوە.</p>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="togglePublishPanel()" class="px-4 py-2 text-sm font-bold text-neutral-700 bg-[#F6F6F6] hover:bg-neutral-200 rounded-md transition cursor-pointer">
+                پاشگەزبوونەوە
+              </button>
+              <button type="submit" class="px-5 py-2 text-sm font-bold text-white bg-[#BB1919] hover:bg-[#991212] rounded-md shadow-sm transition cursor-pointer">
+                بڵاوکردنەوەی هەواڵەکە
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ٥. ناوەڕۆکی سەرەکی هەواڵەکان (Main Editorial Content Area)           -->
+  <!-- ===================================================================== -->
+  <main id="newsContentArea" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8" style="font-size: 16px;">
+
+    <!-- بنەمای HTML-First (وانەی ٥): توخمی <details> و <summary> کە بەبێ JavaScriptیش کاردەکات -->
+    <details class="mb-6 bg-[#F6F6F6] border border-[#E6E8EA] rounded-lg p-3.5 group">
+      <summary class="font-bold text-sm sm:text-base text-[#141414] cursor-pointer flex items-center justify-between list-none">
+        <span class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 bg-[#BB1919] inline-block rounded-xs"></span>
+          پوختەی خێرای هەواڵەکانی ئەمڕۆ (HTML-First - بەبێ JavaScriptیش کاردەکات)
+        </span>
+        <span class="text-xs text-[#BB1919] font-extrabold group-open:hidden">کردنەوە ▼</span>
+        <span class="text-xs text-[#BB1919] font-extrabold hidden group-open:inline">داخستن ▲</span>
+      </summary>
+      <div class="mt-3 pt-3 border-t border-[#E6E8EA] grid grid-cols-1 md:grid-cols-3 gap-3 text-sm text-neutral-700">
+        <div class="bg-white p-3 rounded-md border border-[#E6E8EA]">
+          <strong class="text-[#BB1919] block mb-1">کوردستان:</strong>
+          گەشەپێدانی ژێرخانی خوێندنی دیجیتاڵی لە زانکۆکانی هەرێمی کوردستان دەستی پێکرد.
+        </div>
+        <div class="bg-white p-3 rounded-md border border-[#E6E8EA]">
+          <strong class="text-[#BB1919] block mb-1">تەکنەلۆژیا:</strong>
+          نەوەی نوێی مۆدێلەکانی زیرەکی دەستکرد توانای تێگەیشتن لە زمانی کوردی بەرز دەکەنەوە.
+        </div>
+        <div class="bg-white p-3 rounded-md border border-[#E6E8EA]">
+          <strong class="text-[#BB1919] block mb-1">ئابووری:</strong>
+          وەبەرهێنان لە وزەی خۆر و وزە نوێبووەکان لە ڕۆژهەڵاتی ناوەڕاست گەشەی بەرچاوی تۆمارکردووە.
+        </div>
+      </div>
+    </details>
+
+    <!-- بەشی سەرەکی BBC Hero (هەواڵی سەرەکی + ٢ هەواڵی لاوەکی + لیستی گرنگترینەکان) -->
+    <section id="heroSection" class="mb-10 pb-8 border-b-2 border-[#E6E8EA]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- ستوونی ڕاست (٧ ستوون): هەواڵی سەرەکی ڕۆژ (Lead Story) -->
+        <div id="featuredLeadContainer" class="lg:col-span-7">
+          <!-- بە شێوەی دینامیکی و HTML-First لێرەدا دادەنرێت -->
+        </div>
+
+        <!-- ستوونی ناوەڕاست (٣ ستوون): دوو هەواڵی گرنگی لاوەکی -->
+        <div id="featuredSideContainer" class="lg:col-span-3 flex flex-col gap-5 lg:border-r lg:border-l lg:border-[#E6E8EA] lg:px-5">
+          <!-- بە شێوەی دینامیکی لێرەدا دادەنرێت -->
+        </div>
+
+        <!-- ستوونی چەپ (٢ ستوون): گرنگترینەکان (Top Stories Numbered List) -->
+        <aside class="lg:col-span-2">
+          <div class="border-t-4 border-[#BB1919] pt-2.5 mb-3">
+            <h2 class="text-lg font-extrabold text-[#141414]">گرنگترینەکان</h2>
+          </div>
+          <ol id="topStoriesList" class="divide-y divide-[#E6E8EA]">
+            <!-- لیستی ژمارەدار ١ تا ٥ بە شێوەی دینامیکی -->
+          </ol>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- بەشی تۆڕی هەواڵەکان (Main 3-Column News Grid) -->
+    <section>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t-4 border-[#141414] pt-3 mb-6">
+        <div class="flex items-center gap-3">
+          <h2 id="sectionTitle" class="text-2xl font-extrabold text-[#141414]">هەموو هەواڵەکان</h2>
+          <span id="articleCountBadge" class="bg-[#F6F6F6] text-neutral-700 border border-[#E6E8EA] text-xs font-bold px-2.5 py-1 rounded-full">
+            ٦ هەواڵ
+          </span>
+        </div>
+
+        <!-- پیشاندەری چالاکی ماوس (وانەی ٤: mouseover / mouseout) -->
+        <p id="hoverStatusBar" class="text-xs text-neutral-500 hidden sm:block">
+          ماوس بخەرە سەر هەر هەواڵێک بۆ بینینی وردەکاری
+        </p>
+      </div>
+
+      <!-- تۆڕی کارتەکانی هەواڵ -->
+      <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- کارتەکان بە شێوەی <article> لێرەدا دروست دەکرێن -->
+      </div>
+
+      <!-- پەیامی نەبوونی ئەنجام لە کاتی گەڕاندا -->
+      <div id="emptyStateBox" style="display: none;" class="bg-[#F6F6F6] border border-[#E6E8EA] rounded-lg p-10 text-center my-6">
+        <p class="text-lg font-bold text-[#141414] mb-1">هیچ هەواڵێک نەدۆزرایەوە</p>
+        <p class="text-sm text-neutral-600 mb-4">تکایە وشەیەکی تر تاقیبکەرەوە یان بگەڕێوە بۆ هەموو هەواڵەکان.</p>
+        <button type="button" onclick="resetFilters()" class="bg-[#BB1919] text-white text-sm font-bold px-4 py-2 rounded-md hover:bg-[#991212] transition cursor-pointer">
+          پیشاندانی هەموو هەواڵەکان
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- ٦. پەنجەرەی خوێندنەوەی تەواوی هەواڵ (<dialog> HTML-First Modal)       -->
+  <!-- ===================================================================== -->
+  <dialog id="articleModal" class="w-full max-w-3xl rounded-xl p-0 border border-[#E6E8EA] shadow-2xl bg-white text-[#141414] mx-auto my-auto">
+    <div class="sticky top-0 bg-black text-white px-5 py-3.5 flex items-center justify-between z-10">
+      <div class="flex items-center gap-2">
+        <span id="modalCategoryBadge" class="bg-[#BB1919] text-white text-xs font-bold px-2.5 py-0.5 rounded-sm">کوردستان</span>
+        <span class="text-xs text-neutral-300">BBC کوردی | خوێندنەوەی تەواو</span>
+      </div>
+      <button type="button" onclick="closeArticleModal()" class="bg-neutral-800 hover:bg-[#BB1919] text-white text-xs font-bold px-3 py-1.5 rounded-md transition cursor-pointer">
+        داخستن ✕
+      </button>
+    </div>
+
+    <div class="p-5 sm:p-8 max-h-[82vh] overflow-y-auto">
+      <!-- وێنەی SVG ی هەواڵەکە -->
+      <div id="modalArtwork" class="w-full h-56 sm:h-72 rounded-lg overflow-hidden mb-5 border border-[#E6E8EA]"></div>
+
+      <!-- سەردێڕ و زانیاری پەیامنێر -->
+      <h1 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold text-[#141414] leading-snug mb-3"></h1>
+      
+      <div class="flex flex-wrap items-center gap-3 text-xs text-neutral-600 border-y border-[#E6E8EA] py-2.5 mb-5">
+        <span id="modalAuthor" class="font-bold text-[#141414]"></span>
+        <span>•</span>
+        <span id="modalTime"></span>
+      </div>
+
+      <!-- پوختە و دەقی تەواوی هەواڵەکە -->
+      <p id="modalSummary" class="text-base sm:text-lg font-bold text-neutral-800 leading-relaxed mb-4 bg-[#F6F6F6] p-4 rounded-lg border-r-4 border-[#BB1919]"></p>
+      <div id="modalContent" class="text-base text-neutral-800 leading-8 space-y-4 whitespace-pre-line"></div>
+    </div>
+  </dialog>
+
+  <!-- ===================================================================== -->
+  <!-- ٧. ژێرپەڕەی BBC و فۆڕمی بەشداریکردن لە هەواڵنامە (Newsletter Form)    -->
+  <!-- ===================================================================== -->
+  <footer class="bg-black text-white mt-12 border-t-4 border-[#BB1919]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-neutral-800">
+        
+        <!-- ناساندنی پلاتفۆرم -->
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div dir="ltr" class="flex items-center gap-1 select-none">
+              <span class="w-7 h-7 bg-white text-black font-black text-lg flex items-center justify-center rounded-sm">B</span>
+              <span class="w-7 h-7 bg-white text-black font-black text-lg flex items-center justify-center rounded-sm">B</span>
+              <span class="w-7 h-7 bg-white text-black font-black text-lg flex items-center justify-center rounded-sm">C</span>
+            </div>
+            <span class="text-lg font-extrabold">کوردی | هەواڵ</span>
+          </div>
+          <p class="text-sm text-neutral-400 leading-relaxed mb-4">
+            پلاتفۆرمێکی مۆدێرن بۆ بڵاوکردنەوە و خوێندنەوەی هەواڵەکانی کوردستان و جیهان بە زمانی کوردی، دیزاینکراو بە ستانداردی ڕۆژنامەوانی BBC News و بنەماکانی Web Design II.
+          </p>
+        </div>
+
+        <!-- بەشە خێراکان -->
+        <div class="lg:col-span-3">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-white mb-3">بەشەکانی هەواڵ</h3>
+          <ul class="grid grid-cols-2 gap-2 text-sm text-neutral-300">
+            <li><button type="button" onclick="filterCategory('کوردستان')" class="hover:text-white hover:underline cursor-pointer">کوردستان</button></li>
+            <li><button type="button" onclick="filterCategory('جیهان')" class="hover:text-white hover:underline cursor-pointer">جیهان</button></li>
+            <li><button type="button" onclick="filterCategory('تەکنەلۆژیا')" class="hover:text-white hover:underline cursor-pointer">تەکنەلۆژیا</button></li>
+            <li><button type="button" onclick="filterCategory('ئابووری')" class="hover:text-white hover:underline cursor-pointer">ئابووری</button></li>
+            <li><button type="button" onclick="filterCategory('وەرزش')" class="hover:text-white hover:underline cursor-pointer">وەرزش</button></li>
+            <li><button type="button" onclick="togglePublishPanel()" class="text-[#BB1919] font-bold hover:underline cursor-pointer">+ ناردنی هەواڵ</button></li>
+          </ul>
+        </div>
+
+        <!-- فۆڕمی بەشداریکردن لە هەواڵنامە (وانەی ٥: Form Submit Event) -->
+        <div class="lg:col-span-4">
+          <h3 class="text-sm font-extrabold text-white mb-2">بەشداربە لە هەواڵنامەی ڕۆژانە</h3>
+          <p class="text-xs text-neutral-400 mb-3">گرنگترین هەواڵەکانی ڕۆژ ڕاستەوخۆ بگەیەنە ئیمەیڵەکەت.</p>
+          <form id="newsletterForm" class="flex flex-col sm:flex-row gap-2">
+            <label for="newsletterEmail" class="sr-only">ئیمەیڵ</label>
+            <input
+              id="newsletterEmail"
+              type="email"
+              required
+              placeholder="ئیمەیڵەکەت بنووسە..."
+              class="flex-1 bg-neutral-900 border border-neutral-700 focus:border-[#BB1919] text-white text-sm rounded-md px-3.5 py-2 outline-none"
+            >
+            <button type="submit" class="bg-[#BB1919] hover:bg-[#991212] text-white text-sm font-bold px-4 py-2 rounded-md transition cursor-pointer shrink-0">
+              بەشداربوون
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-400">
+        <p>© 2026 BBC کوردی | هەواڵ. هەموو مافەکان پارێزراون.</p>
+        <p>پەرەپێدراوە لەسەر بنەمای HTML-First & JavaScript Fundamentals</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- ٨. کۆدی JavaScript (هەموو چەمکەکانی وانەکانی ١ تا ٥ بە ڕوونکردنەوە) -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // وانەی ١ و ٣: گۆڕاوەکان (const و let) و جۆرەکانی داتا (String, Number, Boolean)
+    // =========================================================================
+    const SITE_NAME = "BBC کوردی"; // جۆری String کە ناگۆڕێت (const)
+    let currentFontSize = 16;         // جۆری Number کە دەگۆڕێت (let)
+    let activeCategory = "هەموو";    // هاوپۆلی چالاک
+    let currentSearchQuery = "";      // دەقی گەڕان
+
+    // =========================================================================
+    // وێنەی گرافیکی SVG بۆ هەر بەشێک (بۆ دڵنیابوون لە جوانی و نەبوونی وێنەی شکاو)
+    // =========================================================================
+    function getCategoryIllustration(category, badgeText) {
+      // هەڵبژاردنی دیزاینی SVG بەپێی هاوپۆل بە بەکارهێنانی if / else if / else (وانەی ٣)
+      if (category === "کوردستان") {
+        return `
+          <svg viewBox="0 0 800 450" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="kurdGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#111827"/>
+                <stop offset="60%" stop-color="#7F1D1D"/>
+                <stop offset="100%" stop-color="#BB1919"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="450" fill="url(#kurdGrad)"/>
+            <!-- خۆر و تیشکەکانی -->
+            <circle cx="630" cy="120" r="46" fill="#FBBF24" opacity="0.9"/>
+            <circle cx="630" cy="120" r="68" fill="none" stroke="#FBBF24" stroke-width="2" stroke-dasharray="8 8" opacity="0.5"/>
+            <!-- چیاکانی کوردستان -->
+            <polygon points="0,450 180,210 360,450" fill="#1F2937" opacity="0.85"/>
+            <polygon points="220,450 440,170 660,450" fill="#111827" opacity="0.95"/>
+            <polygon points="480,450 670,230 800,450" fill="#374151" opacity="0.8"/>
+            <!-- هێڵی شارستانی و قەڵا -->
+            <rect x="270" y="330" width="260" height="120" rx="6" fill="#0B0F19" opacity="0.9"/>
+            <rect x="300" y="355" width="35" height="25" fill="#FBBF24" opacity="0.7"/>
+            <rect x="360" y="355" width="35" height="25" fill="#FBBF24" opacity="0.7"/>
+            <rect x="420" y="355" width="35" height="25" fill="#FBBF24" opacity="0.7"/>
+            <text x="45" y="65" fill="#FFFFFF" font-size="22" font-weight="bold" opacity="0.85">BBC KURDISH • ${badgeText || category}</text>
+          </svg>
+        `;
+      } else if (category === "تەکنەلۆژیا") {
+        return `
+          <svg viewBox="0 0 800 450" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="techGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#090D16"/>
+                <stop offset="100%" stop-color="#1E3A8A"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="450" fill="url(#techGrad)"/>
+            <!-- تۆڕی دیجیتاڵی و زیرەکی دەستکرد -->
+            <g stroke="#38BDF8" stroke-width="2" opacity="0.35">
+              <line x1="100" y1="90" x2="320" y2="220"/>
+              <line x1="320" y1="220" x2="560" y2="130"/>
+              <line x1="320" y1="220" x2="520" y2="340"/>
+              <line x1="560" y1="130" x2="700" y2="270"/>
+            </g>
+            <rect x="285" y="185" width="70" height="70" rx="12" fill="#0EA5E9" opacity="0.9"/>
+            <circle cx="560" cy="130" r="18" fill="#BB1919"/>
+            <circle cx="520" cy="340" r="14" fill="#38BDF8"/>
+            <circle cx="100" cy="90" r="12" fill="#38BDF8"/>
+            <text x="45" y="65" fill="#FFFFFF" font-size="22" font-weight="bold" opacity="0.85">BBC TECH • ${badgeText || category}</text>
+          </svg>
+        `;
+      } else if (category === "ئابووری") {
+        return `
+          <svg viewBox="0 0 800 450" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="econGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#141414"/>
+                <stop offset="100%" stop-color="#065F46"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="450" fill="url(#econGrad)"/>
+            <!-- ستوونەکانی گەشەی ئابووری -->
+            <rect x="140" y="290" width="65" height="160" rx="4" fill="#10B981" opacity="0.55"/>
+            <rect x="250" y="240" width="65" height="210" rx="4" fill="#10B981" opacity="0.7"/>
+            <rect x="360" y="195" width="65" height="255" rx="4" fill="#10B981" opacity="0.85"/>
+            <rect x="470" y="140" width="65" height="310" rx="4" fill="#34D399"/>
+            <polyline points="120,310 280,230 390,185 520,120 660,95" fill="none" stroke="#FBBF24" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="660" cy="95" r="10" fill="#BB1919"/>
+            <text x="45" y="65" fill="#FFFFFF" font-size="22" font-weight="bold" opacity="0.85">BBC BUSINESS • ${badgeText || category}</text>
+          </svg>
+        `;
+      } else if (category === "وەرزش") {
+        return `
+          <svg viewBox="0 0 800 450" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sportGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#052E16"/>
+                <stop offset="100%" stop-color="#15803D"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="450" fill="url(#sportGrad)"/>
+            <!-- هێڵەکانی یاریگا -->
+            <rect x="70" y="65" width="660" height="320" rx="10" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.45"/>
+            <line x1="400" y1="65" x2="400" y2="385" stroke="#FFFFFF" stroke-width="4" opacity="0.45"/>
+            <circle cx="400" cy="225" r="65" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.45"/>
+            <circle cx="400" cy="225" r="10" fill="#BB1919"/>
+            <text x="45" y="45" fill="#FFFFFF" font-size="22" font-weight="bold" opacity="0.85">BBC SPORT • ${badgeText || category}</text>
+          </svg>
+        `;
+      } else {
+        // جیهان (World)
+        return `
+          <svg viewBox="0 0 800 450" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="worldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#18181B"/>
+                <stop offset="100%" stop-color="#991B1B"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="450" fill="url(#worldGrad)"/>
+            <!-- گۆی زەوی و بازنەی پەیوەندی -->
+            <circle cx="400" cy="225" r="135" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.35"/>
+            <ellipse cx="400" cy="225" rx="70" ry="135" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.35"/>
+            <line x1="265" y1="225" x2="535" y2="225" stroke="#FFFFFF" stroke-width="2.5" opacity="0.35"/>
+            <circle cx="455" cy="185" r="10" fill="#FBBF24"/>
+            <circle cx="345" cy="255" r="8" fill="#FFFFFF"/>
+            <text x="45" y="65" fill="#FFFFFF" font-size="22" font-weight="bold" opacity="0.85">BBC WORLD • ${badgeText || category}</text>
+          </svg>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // داتای سەرەتایی هەواڵەکانی BBC کوردی
+    // =========================================================================
+    let newsArticles = [
+      {
+        id: 1,
+        title: "هەرێمی کوردستان پرۆژەی ستراتیژی ژێرخانی دیجیتاڵی و زیرەکی دەستکرد ڕادەگەیەنێت",
+        category: "کوردستان",
+        author: "پەیامنێری BBC کوردی - هەولێر",
+        time: "٢٥ خولەک لەمەوبەر",
+        featured: true,
+        summary: "بە ئامانجی بەهێزکردنی خوێندنی باڵا و خزمەتگوزارییە ئەلیکترۆنییەکان، پلانێکی نوێی پێنج ساڵە بۆ گەشەپێدانی تەکنەلۆژیای زانیاری لە شارەکانی هەرێم دەستی پێکرد.",
+        content: "لە کۆنفرانسێکی تایبەتدا کە بە بەشداری پسپۆڕانی تەکنەلۆژیا و مامۆستایانی زانکۆ بەڕێوەچوو، نەخشەڕێگای نوێی دیجیتاڵکردنی دامەزراوە فێرکاری و خزمەتگوزارییەکان خرایە ڕوو.\n\nبەپێی پلانی پرۆژەکە، تاقیگەی پێشکەوتووی پرۆگرامسازی و پەرەپێدانی وێب لە زانکۆکان دەکرێنەوە و دەرفەتی ڕاهێنانی ڕاستەوخۆ بۆ گەنجان و خوێندکارانی بەشە زانستییەکان دابین دەکرێت.\n\nشارەزایانی ئابووری و تەکنەلۆژیا پێیان وایە ئەم هەنگاوە دەبێتە هۆی ڕەخساندنی سەدان هەلی کاری نوێ لە بواری ئابووری دیجیتاڵیدا."
+      },
+      {
+        id: 2,
+        title: "نەوەی نوێی مۆدێلەکانی زمانەوانی توانای تێگەیشتن لە زمانی کوردی بەرز دەکەنەوە",
+        category: "تەکنەلۆژیا",
+        author: "بەشی تەکنەلۆژیای BBC",
+        time: "١ کاتژمێر لەمەوبەر",
+        featured: false,
+        summary: "توێژەران و گەشەپێدەرانی کورد توانیویانە کۆمەڵە داتایەکی فراوان بۆ راهێنانی سیستەمە زیرەکەکان بە شێوەزاری سۆرانی و کورمانجی دروست بکەن.",
+        content: "لەگەڵ پەرەسەندنی خێرای تەکنەلۆژیای زیرەکی دەستکرد لە جیهاندا، ئێستا زمانی کوردی پێگەیەکی باشتر لە ناو سیستەمە دیجیتاڵییەکاندا بەدەست دەهێنێت.\n\nگرووپێک لە ئەندازیارانی نەرمەکاڵا ئاماژە بەوە دەکەن کە دەوڵەمەندکردنی ناوەڕۆکی کوردی لەسەر تۆڕی ئینتەرنێت کلیلی سەرەکییە بۆ ئەوەی ئامێرە زیرەکەکان بە وردی و بێ هەڵە وەڵامی بەکارهێنەرانی کورد بدەنەوە."
+      },
+      {
+        id: 3,
+        title: "لووتکەی نێودەوڵەتی وزە لە لەندەن: وەبەرهێنان لە وزەی خۆر ژمارەی پێوانەیی تۆمار دەکات",
+        category: "ئابووری",
+        author: "ئاژانسی هەواڵی BBC",
+        time: "٢ کاتژمێر لەمەوبەر",
+        featured: false,
+        summary: "ڕاپۆرتێکی نوێی ئابووری جیهانی دەریدەخات کە تێچووی بەرهەمهێنانی کارەبا لە ڕێگەی تیشکی خۆرەوە بە ڕێژەی لەسەدا ٣٠ دابەزیوە.",
+        content: "بەشداربووانی لووتکەی وزەی پاک لە لەندەن جەختیان لەسەر پێویستی خێراکردنی گواستنەوە بەرەو سەرچاوە نوێبووەکان کردەوە.\n\nبەپێی ئامارە فەرمییەکان، وڵاتانی ڕۆژهەڵاتی ناوەڕاست و ئەورووپا بودجەیەکی بێوێنەیان بۆ دامەزراندنی وێستگەکانی وزەی خۆر تەرخان کردووە کە کاریگەری ڕاستەوخۆی دەبێت لەسەر کەمکردنەوەی تێچووی وزە و پاراستنی ژینگە."
+      },
+      {
+        id: 4,
+        title: "کۆبوونەوەی نەتەوە یەکگرتووەکان بۆ تاوتوێکردنی گۆڕانکارییەکانی کەشوهەوا و ئاسایشی ئاو",
+        category: "جیهان",
+        author: "پەیامنێری نێودەوڵەتی BBC",
+        time: "٣ کاتژمێر لەمەوبەر",
+        featured: false,
+        summary: "نوێنەرانی زیاتر لە ١٢٠ وڵات لە جنێڤ کۆدەبنەوە بۆ داڕشتنی میکانیزمی هاوبەش بۆ پاراستنی سەرچاوەکانی ئاوی شیرین لە جیهاندا.",
+        content: "لە دانیشتنی دەستپێکی کۆبوونەوەکەدا، هۆشداری درا لەبارەی کەمبوونەوەی ڕێژەی بارانبارین و وشکەساڵی لە چەندین ناوچەی جیاوازی جیهاندا.\n\nشارەزایانی ژینگە داوایان کرد تەکنەلۆژیای نوێی ئاودێری و بەڕێوەبردنی زانستیانەی بەنداوەکان بکرێنە ئەولەویەتی حکومەتەکان."
+      },
+      {
+        id: 5,
+        title: "خولەکانی تۆپی پێی ئەورووپا دەچنە قۆناغێکی یەکلاکەرەوە و ڕکابەرییەکان توندتر دەبن",
+        category: "وەرزش",
+        author: "بەشی وەرزشی BBC کوردی",
+        time: "٤ کاتژمێر لەمەوبەر",
+        featured: false,
+        summary: "لە یارییەکانی ئەم هەفتەیەدا چەندین ڕووبەڕووبوونەوەی بەهێز لە نێوان یانە گەورەکانی ئەورووپادا بەڕێوەدەچن.",
+        content: "هاندەرانی تۆپی پێ لە سەرانسەری جیهاندا چاوەڕوانی یارییە لووتکەکانی ئەم هەفتەیەن کە تێیدا ئاستی هونەری و تاکتیکی ڕاهێنەران دەخرێتە ژێر تاقیکردنەوەیەکی قورسەوە.\n\nشرۆڤەکارانی وەرزشی پێشبینی دەکەن گۆڕانکاری گەورە لە ڕیزبەندی یانەکاندا ڕووبدات."
+      },
+      {
+        id: 6,
+        title: "گەشەکردنی گەشتیاری ژینگەیی لە ناوچە شاخاوییەکانی سلێمانی و هەورامان",
+        category: "کوردستان",
+        author: "پەیامنێری BBC کوردی - سلێمانی",
+        time: "٥ کاتژمێر لەمەوبەر",
+        featured: false,
+        summary: "سروشتی سەرنجڕاکێش و پاراستنی کولتووری ڕەسەن بوونەتە هۆی ڕاکێشانی گەشتیاران بۆ ناوچە شاخاوییەکانی کوردستان.",
+        content: "بەپێی ئامارەکانی دەستەی گەشتوگوزار، لەم وەرزەدا ژمارەی گەشتیاران بۆ ناوچەکانی هەورامان، دوکان و پێنجوێن بە شێوەیەکی بەرچاو زیادی کردووە.\n\nخاوەن پرۆژە گەشتیارییە ناوخۆییەکان ئاماژە بەوە دەکەن کە پەرەپێدانی گەشتیاری ژینگەیی داهاتێکی باشی بۆ دانیشتووانی ناوچەکە دابین کردووە."
+      }
+    ];
+
+    // =========================================================================
+    // وانەی ٤: فەنکشنی پیشاندانی کات و بەروار بە بەکارهێنانی Date()
+    // =========================================================================
+    function displayDate() {
+      const now = new Date();
+      const options = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      };
+      // گۆڕینی ناوەڕۆکی HTML بە getElementById().innerHTML (وانەی ٢)
+      const dateElement = document.getElementById("liveDateDisplay");
+      if (dateElement) {
+        dateElement.innerHTML = now.toLocaleDateString('ar-IQ', options);
+      }
+    }
+
+    // =========================================================================
+    // وانەی ٢ و ٣: گۆڕینی قەبارەی نووسین بە style.fontSize و مەرجی if / else if
+    // =========================================================================
+    function changeFontSize(action) {
+      const contentArea = document.getElementById("newsContentArea");
+
+      if (action === "increase" && currentFontSize < 22) {
+        currentFontSize = currentFontSize + 2;
+      } else if (action === "decrease" && currentFontSize > 13) {
+        currentFontSize = currentFontSize - 2;
+      } else if (action === "reset") {
+        currentFontSize = 16;
+      }
+
+      contentArea.style.fontSize = currentFontSize + "px";
+      showMessageBox("قەبارەی نووسین گۆڕدرا بۆ: " + currentFontSize + "px");
+    }
+
+    // =========================================================================
+    // وانەی ٢: شاردنەوە و پیشاندانی هەواڵی بەپەلە بە style.display
+    // =========================================================================
+    function toggleBreakingNews() {
+      const breakingText = document.getElementById("breakingNewsText");
+      const toggleBtn = document.getElementById("toggleBreakingBtn");
+
+      if (breakingText.style.display === "none") {
+        breakingText.style.display = "block";
+        toggleBtn.innerHTML = "شاردنەوە";
+      } else {
+        breakingText.style.display = "none";
+        toggleBtn.innerHTML = "پیشاندان";
+      }
+    }
+
+    // =========================================================================
+    // پیشاندان یان شاردنەوەی فۆڕمی بڵاوکردنەوەی هەواڵ
+    // =========================================================================
+    function togglePublishPanel() {
+      const publishSection = document.getElementById("publishSection");
+      if (publishSection.style.display === "none" || publishSection.style.display === "") {
+        publishSection.style.display = "block";
+        document.getElementById("newsTitleInput").focus();
+      } else {
+        publishSection.style.display = "none";
+      }
+    }
+
+    // =========================================================================
+    // سندووقی پەیام و ئاگادارکردنەوە (جێگرەوەی سەلامەت بۆ alert())
+    // =========================================================================
+    let toastTimer = null;
+    function showMessageBox(message) {
+      const banner = document.getElementById("toastBanner");
+      const msgText = document.getElementById("toastMessage");
+      msgText.innerHTML = message;
+      banner.style.display = "block";
+
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+      }
+      toastTimer = setTimeout(function () {
+        banner.style.display = "none";
+      }, 4500);
+    }
+
+    function hideMessageBox() {
+      document.getElementById("toastBanner").style.display = "none";
+    }
+
+    // =========================================================================
+    // وانەی ٣: فلتەرکردنی هەواڵەکان بەپێی هاوپۆل بە بەکارهێنانی if / else
+    // =========================================================================
+    function filterCategory(category) {
+      activeCategory = category;
+
+      // نوێکردنەوەی سەردێڕی بەشەکە
+      const sectionTitle = document.getElementById("sectionTitle");
+      if (category === "هەموو") {
+        sectionTitle.innerHTML = "هەموو هەواڵەکان";
+      } else {
+        sectionTitle.innerHTML = "هەواڵەکانی " + category;
+      }
+
+      // نوێکردنەوەی ستایلی دوگمە چالاکەکە لە شریتی گەڕاندا
+      const buttons = document.querySelectorAll(".cat-btn");
+      buttons.forEach(function (btn) {
+        const btnCat = btn.getAttribute("data-cat");
+        if (btnCat === category) {
+          btn.classList.remove("border-transparent", "text-[#141414]");
+          btn.classList.add("border-[#BB1919]", "text-[#BB1919]");
+        } else {
+          btn.classList.remove("border-[#BB1919]", "text-[#BB1919]");
+          btn.classList.add("border-transparent", "text-[#141414]");
+        }
+      });
+
+      renderNewsPlatform();
+    }
+
+    function resetFilters() {
+      currentSearchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("keyStatusBadge").innerHTML = "ئامادەی گەڕان";
+      filterCategory("هەموو");
+    }
+
+    // =========================================================================
+    // دروستکردن و نیشاندانی هەموو بەشەکانی BBC (Hero + Top Stories + Grid)
+    // =========================================================================
+    function renderNewsPlatform() {
+      // ١. فلتەرکردنی هەواڵەکان بەپێی هاوپۆل و وشەی گەڕان
+      const filteredArticles = newsArticles.filter(function (article) {
+        const matchesCategory = (activeCategory === "هەموو") || (article.category === activeCategory);
+        const query = currentSearchQuery.trim().toLowerCase();
+        const matchesSearch =
+          query === "" ||
+          article.title.toLowerCase().includes(query) ||
+          article.summary.toLowerCase().includes(query) ||
+          article.category.toLowerCase().includes(query);
+
+        return matchesCategory && matchesSearch;
+      });
+
+      // نوێکردنەوەی ژمارەی هەواڵە دۆزراوەکان
+      document.getElementById("articleCountBadge").innerHTML = filteredArticles.length + " هەواڵ";
+
+      // ٢. نیشاندانی هەواڵی سەرەکی ڕۆژ (Lead Featured Story)
+      const leadArticle = newsArticles[0];
+      const leadContainer = document.getElementById("featuredLeadContainer");
+      if (leadArticle && leadContainer) {
+        leadContainer.innerHTML = `
+          <article onclick="openArticleModal(${leadArticle.id})" class="group cursor-pointer bg-white rounded-lg overflow-hidden border border-[#E6E8EA] hover:border-[#BB1919] transition shadow-xs">
+            <div class="w-full h-60 sm:h-80 overflow-hidden relative">
+              ${getCategoryIllustration(leadArticle.category, "هەواڵی سەرەکی")}
+              <span class="absolute bottom-3 right-3 bg-[#BB1919] text-white text-xs font-extrabold px-3 py-1 rounded-sm shadow">
+                ${leadArticle.category}
+              </span>
+            </div>
+            <div class="p-5">
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-[#141414] group-hover:text-[#BB1919] transition leading-snug mb-3">
+                ${leadArticle.title}
+              </h1>
+              <p class="text-neutral-700 leading-relaxed mb-4 line-clamp-3">
+                ${leadArticle.summary}
+              </p>
+              <div class="flex items-center justify-between text-xs text-neutral-500 pt-3 border-t border-[#E6E8EA]">
+                <span>${leadArticle.author} • ${leadArticle.time}</span>
+                <span class="text-[#BB1919] font-extrabold group-hover:underline">خوێندنەوەی تەواو ←</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      // ٣. نیشاندانی دوو هەواڵی لاوەکی لە ستوونی ناوەڕاستدا
+      const sideArticles = newsArticles.slice(1, 3);
+      const sideContainer = document.getElementById("featuredSideContainer");
+      if (sideContainer) {
+        sideContainer.innerHTML = sideArticles.map(function (item) {
+          return `
+            <article onclick="openArticleModal(${item.id})" class="group cursor-pointer flex flex-col">
+              <div class="w-full h-36 rounded-md overflow-hidden mb-2.5 border border-[#E6E8EA]">
+                ${getCategoryIllustration(item.category, item.category)}
+              </div>
+              <span class="text-xs font-extrabold text-[#BB1919] mb-1">${item.category}</span>
+              <h3 class="text-base font-extrabold text-[#141414] group-hover:text-[#BB1919] transition leading-snug mb-1.5">
+                ${item.title}
+              </h3>
+              <p class="text-xs text-neutral-600 line-clamp-2 mb-2">${item.summary}</p>
+              <span class="text-[11px] text-neutral-500">${item.time}</span>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // ٤. نیشاندانی لیستی ژمارەداری "گرنگترینەکان" (Top Stories)
+      const topList = document.getElementById("topStoriesList");
+      const kurdishDigits = ["١", "٢", "٣", "٤", "٥"];
+      if (topList) {
+        topList.innerHTML = newsArticles.slice(0, 5).map(function (item, index) {
+          return `
+            <li onclick="openArticleModal(${item.id})" class="py-3 flex items-start gap-3 group cursor-pointer">
+              <span class="text-2xl font-black text-[#BB1919] leading-none pt-0.5 select-none">
+                ${kurdishDigits[index] || (index + 1)}
+              </span>
+              <div>
+                <h4 class="text-sm font-bold text-[#141414] group-hover:text-[#BB1919] transition leading-snug">
+                  ${item.title}
+                </h4>
+                <span class="text-[11px] text-neutral-500 mt-1 block">${item.category}</span>
+              </div>
+            </li>
+          `;
+        }).join("");
+      }
+
+      // ٥. نیشاندانی تۆڕی کارتەکانی هەواڵ (Main 3-Column Grid)
+      const newsGrid = document.getElementById("newsGrid");
+      const emptyBox = document.getElementById("emptyStateBox");
+
+      if (filteredArticles.length === 0) {
+        newsGrid.innerHTML = "";
+        emptyBox.style.display = "block";
+      } else {
+        emptyBox.style.display = "none";
+        newsGrid.innerHTML = filteredArticles.map(function (article) {
+          return `
+            <article
+              data-title="${article.title}"
+              onclick="openArticleModal(${article.id})"
+              class="news-card bg-white border border-[#E6E8EA] rounded-lg overflow-hidden flex flex-col justify-between transition duration-200 cursor-pointer shadow-2xs"
+            >
+              <div>
+                <div class="w-full h-44 overflow-hidden relative">
+                  ${getCategoryIllustration(article.category, article.category)}
+                  <span class="absolute top-2.5 right-2.5 bg-black/80 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-sm">
+                    ${article.category}
+                  </span>
+                </div>
+                <div class="p-4">
+                  <h3 class="card-headline text-lg font-extrabold text-[#141414] transition leading-snug mb-2">
+                    ${article.title}
+                  </h3>
+                  <p class="text-sm text-neutral-600 leading-relaxed line-clamp-3">
+                    ${article.summary}
+                  </p>
+                </div>
+              </div>
+              <div class="px-4 py-3 bg-[#F6F6F6] border-t border-[#E6E8EA] flex items-center justify-between text-xs">
+                <span class="text-neutral-500 font-medium">${article.time}</span>
+                <span class="text-[#BB1919] font-extrabold">خوێندنەوەی زیاتر ←</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        // زیادکردنی ڕووداوی mouseover و mouseout بۆ هەموو کارتەکان (وانەی ٤)
+        attachCardMouseEvents();
+      }
+    }
+
+    // =========================================================================
+    // وانەی ٤: ڕووداوەکانی ماوس (mouseover و mouseout) لەسەر کارتەکانی هەواڵ
+    // =========================================================================
+    function attachCardMouseEvents() {
+      const cards = document.querySelectorAll(".news-card");
+      const hoverStatus = document.getElementById("hoverStatusBar");
+
+      cards.forEach(function (card) {
+        // کاتێک ماوس دەچێتە سەر کارتەکە
+        card.addEventListener("mouseover", function () {
+          card.style.borderColor = "#BB1919";
+          card.style.transform = "translateY(-3px)";
+          const headline = card.querySelector(".card-headline");
+          if (headline) {
+            headline.style.color = "#BB1919";
+          }
+          if (hoverStatus) {
+            hoverStatus.innerHTML = "کلیک بکە بۆ خوێندنەوە: " + card.getAttribute("data-title");
+          }
+        });
+
+        // کاتێک ماوس لە کارتەکە دەردەچێت
+        card.addEventListener("mouseout", function () {
+          card.style.borderColor = "#E6E8EA";
+          card.style.transform = "translateY(0)";
+          const headline = card.querySelector(".card-headline");
+          if (headline) {
+            headline.style.color = "#141414";
+          }
+          if (hoverStatus) {
+            hoverStatus.innerHTML = "ماوس بخەرە سەر هەر هەواڵێک بۆ بینینی وردەکاری";
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // وانەی ٥: کردنەوە و داخستنی پەنجەرەی <dialog> بۆ خوێندنەوەی تەواوی هەواڵ
+    // =========================================================================
+    function openArticleModal(articleId) {
+      const article = newsArticles.find(function (item) {
+        return item.id === articleId;
+      });
+
+      if (!article) return;
+
+      document.getElementById("modalCategoryBadge").innerHTML = article.category;
+      document.getElementById("modalArtwork").innerHTML = getCategoryIllustration(article.category, article.category);
+      document.getElementById("modalTitle").innerHTML = article.title;
+      document.getElementById("modalAuthor").innerHTML = article.author;
+      document.getElementById("modalTime").innerHTML = article.time;
+      document.getElementById("modalSummary").innerHTML = article.summary;
+      document.getElementById("modalContent").innerHTML = article.content;
+
+      const modal = document.getElementById("articleModal");
+      if (typeof modal.showModal === "function") {
+        modal.showModal();
+      } else {
+        modal.setAttribute("open", "true");
+      }
+    }
+
+    function closeArticleModal() {
+      const modal = document.getElementById("articleModal");
+      if (typeof modal.close === "function") {
+        modal.close();
+      } else {
+        modal.removeAttribute("open");
+      }
+    }
+
+    // =========================================================================
+    // وانەی ٥: ڕووداوی DOMContentLoaded بۆ ئامادەکردنی پەڕەکە دوای باربوونی HTML
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", function () {
+      // ١. پیشاندانی کات و بەروار
+      displayDate();
+      setInterval(displayDate, 30000);
+
+      // ٢. نیشاندانی هەواڵەکان
+      renderNewsPlatform();
+
+      // ٣. ڕووداوی کیبۆرد (keydown و keyup) لەسەر خانەی گەڕان (وانەی ٥)
+      const searchInput = document.getElementById("searchInput");
+      const keyStatusBadge = document.getElementById("keyStatusBadge");
+
+      searchInput.addEventListener("keydown", function (event) {
+        keyStatusBadge.innerHTML = "کلیلی داگیراو: " + event.key;
+      });
+
+      searchInput.addEventListener("keyup", function () {
+        currentSearchQuery = searchInput.value;
+        renderNewsPlatform();
+      });
+
+      // ٤. ڕووداوی ناردنی فۆڕمی بڵاوکردنەوەی هەواڵ (submit Event + if/else validation)
+      const publishForm = document.getElementById("publishNewsForm");
+      publishForm.addEventListener("submit", function (event) {
+        event.preventDefault(); // ڕێگریکردن لە نوێبوونەوەی پەڕەکە
+
+        const title = document.getElementById("newsTitleInput").value.trim();
+        const category = document.getElementById("newsCategorySelect").value;
+        const authorInput = document.getElementById("newsAuthorInput").value.trim();
+        const summary = document.getElementById("newsSummaryInput").value.trim();
+        const content = document.getElementById("newsContentInput").value.trim();
+        const isBreaking = document.getElementById("newsBreakingCheckbox").checked;
+
+        // پشکنینی خانە بەتاڵەکان بە if / else (وانەی ٣)
+        if (title === "" || summary === "" || content === "") {
+          showMessageBox("تکایە سەردێڕ، پوختە و دەقی تەواوی هەواڵەکە پڕبکەرەوە!");
+          return;
+        }
+
+        const newArticle = {
+          id: Date.now(),
+          title: title,
+          category: category,
+          author: authorInput !== "" ? authorInput : "دەستەی نووسەرانی BBC کوردی",
+          time: "ئێستا بڵاوکرایەوە",
+          featured: true,
+          summary: summary,
+          content: content
+        };
+
+        // زیادکردنی هەواڵە نوێیەکە بۆ سەرەتای لیستی هەواڵەکان
+        newsArticles.unshift(newArticle);
+
+        // ئەگەر بژاردەی "بەپەلە" دیاریکرابوو، شریتی بەپەلە نوێ بکەرەوە
+        if (isBreaking) {
+          const breakingEl = document.getElementById("breakingNewsText");
+          breakingEl.innerHTML = title;
+          breakingEl.style.display = "block";
+          document.getElementById("toggleBreakingBtn").innerHTML = "شاردنەوە";
+        }
+
+        // پاککردنەوەی فۆڕمەکە و داخستنی پانێڵەکە
+        publishForm.reset();
+        document.getElementById("publishSection").style.display = "none";
+
+        // گەڕانەوە بۆ هەموو هەواڵەکان و نوێکردنەوەی شاشەکە
+        filterCategory("هەموو");
+        showMessageBox("هەواڵەکەت بە سەرکەوتوویی لە BBC کوردی بڵاوکرایەوە!");
+      });
+
+      // ٥. ڕووداوی فۆڕمی هەواڵنامە لە ژێرپەڕەدا (وانەی ٥: HTML-First Form)
+      const newsletterForm = document.getElementById("newsletterForm");
+      newsletterForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const emailValue = document.getElementById("newsletterEmail").value.trim();
+        if (emailValue !== "") {
+          showMessageBox("سوپاس! ئیمەیڵی (" + emailValue + ") بە سەرکەوتوویی لە هەواڵنامەی BBC کوردی تۆمارکرا.");
+          newsletterForm.reset();
+        }
+      });
+
+      // ٦. داخستنی <dialog> کاتێک کلیک لە دەرەوەی چوارچێوەکە دەکرێت
+      const articleModal = document.getElementById("articleModal");
+      articleModal.addEventListener("click", function (event) {
+        if (event.target === articleModal) {
+          closeArticleModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
